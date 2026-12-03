@@ -203,6 +203,36 @@ SWEP.HeatDissipationHook = function(wep) -- temporarily 'freezes' the heat gauge
 	end
 end
 
+-- burn the gun on overheat
+-- refer to uzi for doc
+SWEP.Hook_Think = function(wep)
+	local heat = wep:GetHeatAmount() / wep:GetProcessedValue("HeatCapacity", true)
+	local fire = EffectData()
+	local owner = wep:GetOwner()
+	local vm = owner:GetViewModel()
+	if heat < wep.HeatCap then
+		wep.FirstTimeBodge = 0
+		if wep.FireTimer == 1 then
+			wep.FireTimer = 0
+			timer.Simple(0.3, function()
+				if IsValid(owner) then
+					vm:StopParticles()
+				end
+			end)
+		end
+	end
+	if heat >= wep.HeatCap then
+		if CLIENT then return end
+		if wep.FirstTimeBodge == 0 then
+			owner:EmitSound("ambient/fire/gascan_ignite1.wav", 75)
+			wep.FirstTimeBodge = 1
+			wep.FireTimer = 1
+			fire:SetOrigin( vm:GetAttachment(2).Pos)
+			util.Effect("arc9_urbalpha_overheat_fire", fire)
+		end
+	end
+end
+
 -- refer to m1014 for doc
 SWEP.SprintLock = function(self)
 	if self:GetSprintAmount() > 0 then return true end

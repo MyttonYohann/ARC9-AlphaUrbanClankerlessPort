@@ -216,29 +216,27 @@ SWEP.Hook_Think = function(wep)
 	local owner = wep:GetOwner()
 	local vm = owner:GetViewModel()
 	if heat < wep.HeatCap then
-		wep.FirstTimeBodge = 0
-		-- fire burns for 0.5 second after cooled down, it looketh bad cos im a shit coder
+		wep.FirstTimeBodge = 0 -- it looketh bad cos im a shit coder, if it works it works
+		-- fire burns for 0.5 second after cooled down
 		if wep.FireTimer == 1 then
-			wep.FireTimer = 0
+			wep.FireTimer = 0 -- another condition cos i need something to stack on
 			timer.Simple(0.3, function()
 				if IsValid(owner) then
-					vm:StopParticles()
+					vm:StopParticles() -- im pretty sure this would break something cos it stops ALL particles but doesnt seem so
 				end
 			end)
 		end
 	end
 	if heat >= wep.HeatCap then
 		if CLIENT then return end
-		--OverHeatFire(wep, wep:GetOwner())
 		if wep.FirstTimeBodge == 0 then
 			owner:EmitSound("ambient/fire/gascan_ignite1.wav", 75)
-			wep.FirstTimeBodge = 1
+			wep.FirstTimeBodge = 1 -- these weird checks are because hook think check constantly so this is a quick one time check
 			wep.FireTimer = 1
 			fire:SetOrigin( vm:GetAttachment(2).Pos)
 			util.Effect("arc9_urbalpha_overheat_fire", fire)
 		end
 	end
-	
 end
 
 
