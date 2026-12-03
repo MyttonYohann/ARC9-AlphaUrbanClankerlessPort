@@ -178,7 +178,7 @@ ATT.Category = "ucalpha_1014_stock"
 ATT.ActivateElements = {"s_1"}
 
 ATT.RHIK = true
-ATT.RHIK_Priority = 0
+ATT.RHIK_Priority = 2
 
 ATT.Scale = 1
 ATT.ModelOffset = Vector(-7.3, -2.4, 4.6)
@@ -202,7 +202,7 @@ ATT.Category = "ucalpha_1014_stock"
 ATT.ActivateElements = {"s_2"}
 
 ATT.RHIK = true
-ATT.RHIK_Priority = 0
+ATT.RHIK_Priority = 2
 
 ATT.Scale = 1
 ATT.ModelOffset = Vector(-7.3, -2.4, 4.6)
@@ -356,33 +356,14 @@ ATT.Hook_TranslateAnimation = function(wep, curanim)
 	if	curanim == "bash" and !wep:GetUBGL()	then	return "bash_bayo"		end
 end
 
-local function sprintcheck(self)
-    local owner = self:GetOwner()
-
-    if !owner:IsValid() or owner:IsNPC() then
-        return false
-    end
-    if owner:KeyDown(IN_ATTACK2) then return end
-
-    if self:GetInSights() then return false end
-    if self:GetCustomize() then return false end
-    if !owner:KeyDown(IN_SPEED) then return false end
-    if !owner:OnGround() or owner:GetMoveType() == MOVETYPE_NOCLIP then return false end
-    if !owner:KeyDown(IN_FORWARD + IN_BACK + IN_MOVELEFT + IN_MOVERIGHT) then return false end
-    if !owner:IsSprinting() then return false end
-    if owner.GetSliding and owner:GetSliding() then return false end
-    if owner:Crouching() then return false end
-	if self:GetUBGL() then return false end
-
-    if (self:GetAnimLockTime() > CurTime()) and self:GetProcessedValue("NoSprintWhenLocked", true) then
-        return false
-    end
-    return true
-end
-
 ATT.BashDamageHook = function(wep, dmg)
-	if sprintcheck(wep) then
+	if wep:GetIsSprinting() and !wep:GetUBGL() then
 		return dmg * 4
+	end
+end
+ATT.SpeedHookMelee = function(wep)
+	if wep:GetIsSprinting() and !wep:GetUBGL() then
+		return 1
 	end
 end
 

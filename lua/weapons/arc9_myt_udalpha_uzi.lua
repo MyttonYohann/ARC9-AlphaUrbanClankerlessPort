@@ -209,54 +209,37 @@ SWEP.Hook_BashHit = function(self, data)
 	end
 end
 
-
-
-
-
-
-local function OverHeatFire(wep, owner)
-	if not IsValid(owner) then return end
- 
-	local vm = owner:GetViewModel()
-	local wpos = owner:GetPos()
-	local pos = owner:EyePos()
-
-	local fire = ents.Create("arc9_ucalpha_fire_small")
-	fire:SetPos( vm:GetAttachment(2).Pos + wep:GetForward() * 0 + (wep:GetUp() * (pos:Distance(wpos))) + wep:GetRight() * -1 )
-	SafeRemoveEntityDelayed(fire, 0.2)	 
-end
-
+-- burn the gun on overheat
 SWEP.Hook_Think = function(wep)
 	local heat = wep:GetHeatAmount() / wep:GetProcessedValue("HeatCapacity", true)
 	local fire = EffectData()
-	local vm = wep.Owner:GetViewModel()
-	
+	local owner = wep:GetOwner()
+	local vm = owner:GetViewModel()
 	if heat < wep.HeatCap then
 		wep.FirstTimeBodge = 0
+		-- fire burns for 0.5 second after cooled down, it looketh bad cos im a shit coder
+		if wep.FireTimer == 1 then
+			wep.FireTimer = 0
+			timer.Simple(0.3, function()
+				if IsValid(owner) then
+					vm:StopParticles()
+				end
+			end)
+		end
 	end
 	if heat >= wep.HeatCap then
 		if CLIENT then return end
-		OverHeatFire(wep, wep:GetOwner())
+		--OverHeatFire(wep, wep:GetOwner())
 		if wep.FirstTimeBodge == 0 then
-			wep:EmitSound("ambient/fire/gascan_ignite1.wav", 100, 100, 0.75)
+			owner:EmitSound("ambient/fire/gascan_ignite1.wav", 75)
 			wep.FirstTimeBodge = 1
-			fire:SetOrigin( vm:GetAttachment(2).Pos + wep:GetForward() * 0 + wep:GetUp() * 0 + wep:GetRight() * 0)
-			fire:SetMagnitude(5)
-			fire:SetScale(0.5)
-			fire:SetRadius(0.5)
-			util.Effect("Sparks", fire)
+			wep.FireTimer = 1
+			fire:SetOrigin( vm:GetAttachment(2).Pos)
+			util.Effect("arc9_urbalpha_overheat_fire", fire)
 		end
 	end
-end
-
-SWEP.Hook_Draw = function(self, vm)
-	local heat = wep:GetHeatAmount() / wep:GetProcessedValue("HeatCapacity", true)
 	
-	if heat < self.HeatCap then
-
-	end
 end
-
 
 
 SWEP.RPMHook = function(wep, stat)
