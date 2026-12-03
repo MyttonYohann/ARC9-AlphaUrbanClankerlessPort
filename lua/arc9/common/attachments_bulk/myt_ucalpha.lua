@@ -1336,7 +1336,7 @@ ATT = {}
 ATT.PrintName = [[Long Barrel]]
 ATT.CompactName = [[B. Long]]
 ATT.Icon = Material("myt_uc/att_blank.png", "mips smooth")
-ATT.Description = [[Extraordinarily long extended barrel.
+ATT.Description = [[Extraordinarily long extended barrel improves range but is significantly worse at dissipating heat.
 ]]
 
 ATT.SortOrder = 2
@@ -1406,8 +1406,6 @@ ATT.PrintName = [[16-Round .41 Action Express Mag]]
 ATT.CompactName = [[M. AE]]
 ATT.Icon = Material("myt_uc/att_blank.png", "mips smooth")
 ATT.Description = [[High power calibre configuration.
-
-i misread something
 ]]
 
 ATT.SortOrder = 16
@@ -1440,7 +1438,7 @@ ATT = {}
 ATT.PrintName = [[42-Round Mag]]
 ATT.CompactName = [[M. 42]]
 ATT.Icon = Material("myt_uc/att_blank.png", "mips smooth")
-ATT.Description = [[
+ATT.Description = [[Long extended magazine.
 ]]
 
 ATT.SortOrder = 42
@@ -1461,7 +1459,7 @@ ATT = {}
 ATT.PrintName = [[100-Round Mag]]
 ATT.CompactName = [[M. 100]]
 ATT.Icon = Material("myt_uc/att_blank.png", "mips smooth")
-ATT.Description = [[
+ATT.Description = [[Twin-drum magazine allowing for a long period between reloads, but harms the weapon's ergonomics significantly.
 ]]
 
 ATT.SortOrder = 100
@@ -1483,7 +1481,7 @@ ARC9.LoadAttachment(ATT, "myt_ucalpha_uzi_mag_100")
 ----------------------------------------------------------------------------------
 ATT = {}
 
-ATT.PrintName = [[Patrol]]
+ATT.PrintName = [[16" Patrol Barrel]]
 ATT.CompactName = [[F. Patrol]]
 ATT.Icon = Material("myt_uc/att_blank.png", "mips smooth")
 ATT.Description = [[Elongated barrel and wooden handguard kit. Substantially improves range and recoil, at the cost of firerate.
@@ -1518,10 +1516,10 @@ ARC9.LoadAttachment(ATT, "myt_ucalpha_uzi_frame_patrol")
 
 ATT = {}
 
-ATT.PrintName = [[Mini]]
+ATT.PrintName = [[8" Mini Barrel]]
 ATT.CompactName = [[F. Mini]]
 ATT.Icon = Material("myt_uc/att_blank.png", "mips smooth")
-ATT.Description = [[
+ATT.Description = [[Compact frame with a higher firerate.
 ]]
 
 ATT.SortOrder = 2
@@ -1546,7 +1544,7 @@ ARC9.LoadAttachment(ATT, "myt_ucalpha_uzi_frame_mini")
 
 ATT = {}
 
-ATT.PrintName = [[Micro]]
+ATT.PrintName = [[4.6" Micro Barrel]]
 ATT.CompactName = [[F. Micro]]
 ATT.Icon = Material("myt_uc/att_blank.png", "mips smooth")
 ATT.Description = [[Extremely compact frame with a significant increase to firerate. It is considered pistol-length.
@@ -1606,12 +1604,18 @@ ATT = {}
 ATT.PrintName = [[Wood Stock]]
 ATT.CompactName = [[S. Wood]]
 ATT.Icon = Material("myt_uc/att_blank.png", "mips smooth")
-ATT.Description = [[
+ATT.Description = [[A solid, non-foldable stock made of wood. Old-fashioned and very sturdy, though less compact.
 ]]
 
 ATT.SortOrder = 3
 ATT.Category = "ucalpha_uzi_stock"
 ATT.ActivateElements = {"s_wood"}
+
+ATT.RecoilUpMult = 0.75
+ATT.RecoilSideMult = 0.5
+
+ATT.SwayMult = 0.5
+ATT.AimDownSightsTimeMult = 1.25
 
 ATT.BashDamageMult = 1.35
 
@@ -1624,12 +1628,18 @@ ATT = {}
 ATT.PrintName = [[Polymer Stock]]
 ATT.CompactName = [[S. Polymer]]
 ATT.Icon = Material("myt_uc/att_blank.png", "mips smooth")
-ATT.Description = [[
+ATT.Description = [[A solid, non-foldable stock made of polymer. Provides decent recoil reduction and doesn't weigh as much as a full wooden stock.
 ]]
 
 ATT.SortOrder = 2
 ATT.Category = "ucalpha_uzi_stock"
 ATT.ActivateElements = {"s_poly"}
+
+ATT.RecoilUpMult = 0.85
+ATT.RecoilSideMult = 0.75
+
+ATT.SwayMult = 0.75
+ATT.AimDownSightsTimeMult = 1.15
 
 ARC9.LoadAttachment(ATT, "myt_ucalpha_uzi_stock_poly")
 
@@ -1640,12 +1650,19 @@ ATT = {}
 ATT.PrintName = [[Folded Stock]]
 ATT.CompactName = [[S. Folded]]
 ATT.Icon = Material("myt_uc/att_blank.png", "mips smooth")
-ATT.Description = [[
+ATT.Description = [[Tuck in the folding stock, making the weapon easier to manoeuvre but less controllable.
 ]]
 
 ATT.SortOrder = 1
 ATT.Category = "ucalpha_uzi_stock"
 ATT.ActivateElements = {"s_folded"}
+ATT.Free = true
+
+ATT.RecoilUpMult = 1.15
+ATT.RecoilSideMult = 1.25
+
+ATT.SwayMult = 1.5
+ATT.AimDownSightsTimeMult = 0.85
 
 ARC9.LoadAttachment(ATT, "myt_ucalpha_uzi_stock_folded")
 
@@ -1707,7 +1724,7 @@ ATT = {}
 ATT.PrintName = [[Polymer Stock]]
 ATT.CompactName = [[S. Poly]]
 ATT.Icon = Material("myt_uc/att_blank.png", "mips smooth")
-ATT.Description = [[
+ATT.Description = [[Penzannce Polytechnics
 ]]
 
 ATT.SortOrder = 2

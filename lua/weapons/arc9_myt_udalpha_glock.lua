@@ -191,21 +191,18 @@ SWEP.Hook_BashHit = function(self, data)
 	end
 end
 
-SWEP.HeatDissipationHook = function(wep) -- temporarily 'freezes' the heat gauge
+SWEP.HeatDissipationHook = function(wep) -- new overheat system, refer to uzi for docs
 	local heat = wep:GetHeatAmount() / wep:GetProcessedValue("HeatCapacity", true)
-	if heat == 1 and wep:Clip1() <= 1 then -- empty doesn't have a fix anim, fix removes a bullet
+	if heat == 1 and wep:Clip1() <= 1 then -- fix removes a bullet trololol
 		return 0
 	end
 
-	-- extremely fast heat dissipation when in water
 	if bit.band(util.PointContents(wep:GetPos()), CONTENTS_WATER) == CONTENTS_WATER then
 		return 4
 	end
 end
 
--- burn the gun on overheat
--- refer to uzi for doc
-SWEP.Hook_Think = function(wep)
+SWEP.Hook_Think = function(wep) -- visually sets the gun on fire during overheat, refer to uzi for docs
 	local heat = wep:GetHeatAmount() / wep:GetProcessedValue("HeatCapacity", true)
 	local fire = EffectData()
 	local owner = wep:GetOwner()
@@ -221,6 +218,7 @@ SWEP.Hook_Think = function(wep)
 			end)
 		end
 	end
+
 	if heat >= wep.HeatCap then
 		if CLIENT then return end
 		if wep.FirstTimeBodge == 0 then
