@@ -174,7 +174,7 @@ SWEP.HeatDelayTime = 0.2
 SWEP.HeatDissipation = 0.25
 SWEP.HeatFix = false
 SWEP.HeatLockout = false
-SWEP.HeatCap = 0.5 -- own value for changing anim
+SWEP.HeatCap = 0.6
 
 SWEP.Hook_BashHit = function(self, data)
 	local heat = self:GetHeatAmount() / self:GetProcessedValue("HeatCapacity", true)
@@ -191,9 +191,9 @@ SWEP.Hook_BashHit = function(self, data)
 	end
 end
 
-SWEP.HeatDissipationHook = function(wep) -- new overheat system, refer to uzi for docs
+SWEP.HeatDissipationHook = function(wep) -- refer to uzi for docs
 	local heat = wep:GetHeatAmount() / wep:GetProcessedValue("HeatCapacity", true)
-	if heat == 1 and wep:Clip1() <= 1 then -- fix removes a bullet trololol
+	if heat == 1 and wep:Clip1() >= 1 then -- fix removes a bullet trololol
 		return 0
 	end
 
@@ -211,7 +211,7 @@ SWEP.Hook_Think = function(wep) -- visually sets the gun on fire during overheat
 		wep.FirstTimeBodge = 0
 		if wep.FireTimer == 1 then
 			wep.FireTimer = 0
-			timer.Simple(0.3, function()
+			timer.Simple(math.Rand(0.3, 0.9), function()
 				if IsValid(owner) then
 					vm:StopParticles()
 				end

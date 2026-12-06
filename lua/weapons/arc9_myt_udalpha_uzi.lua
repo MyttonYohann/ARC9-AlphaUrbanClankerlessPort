@@ -174,7 +174,7 @@ SWEP.HeatDelayTime = 0.5
 SWEP.HeatDissipation = 0.4
 SWEP.HeatFix = false
 SWEP.HeatLockout = false
-SWEP.HeatCap = 0.5
+SWEP.HeatCap = 0.6
 SWEP.Hook_BashHit = function(self, data)
 	local heat = self:GetHeatAmount() / self:GetProcessedValue("HeatCapacity", true)
 	local ownerpos = self:EyePos()
@@ -209,7 +209,7 @@ SWEP.Hook_BashHit = function(self, data)
 	end
 end
 
--- visually sets the gun on fire during overheat
+-- visually sets the gun on fire during overheat, it looketh cool though
 SWEP.Hook_Think = function(wep)
 	local heat = wep:GetHeatAmount() / wep:GetProcessedValue("HeatCapacity", true)
 	local fire = EffectData()
@@ -220,7 +220,7 @@ SWEP.Hook_Think = function(wep)
 		-- fire burns for 0.5 second after cooled down
 		if wep.FireTimer == 1 then
 			wep.FireTimer = 0 -- another condition cos i need something to stack on
-			timer.Simple(0.3, function()
+			timer.Simple(math.Rand(0.3, 0.9), function() -- delay for a half a second
 				if IsValid(owner) then
 					vm:StopParticles() -- im pretty sure this would break something cos it stops ALL particles but doesnt seem so
 				end
@@ -234,7 +234,7 @@ SWEP.Hook_Think = function(wep)
 			wep.FirstTimeBodge = 1 -- these weird conditions are because hook think checks constantly so this is a quick one time check
 			wep.FireTimer = 1
 			owner:EmitSound("ambient/fire/gascan_ignite1.wav", 75)
-			fire:SetOrigin( vm:GetAttachment(2).Pos)
+			fire:SetOrigin( vm:GetAttachment(2).Pos) -- ejection port
 			util.Effect("arc9_urbalpha_overheat_fire", fire)
 		end
 	end
@@ -243,20 +243,20 @@ end
 
 SWEP.RPMHook = function(wep, stat)
 	local heat = wep:GetHeatAmount() / wep:GetProcessedValue("HeatCapacity", true)
-	if wep.RPM > 600 then -- only for micro and mini
-		return Lerp(heat, stat, stat * 0.5)
+	if wep:HasElement("rpm_overheatlerp") then
+		return Lerp(heat, stat, stat * 0.4)
 	end
 end
 
-SWEP.HeatDissipationHook = function(wep) -- new overheat system
+SWEP.HeatDissipationHook = function(wep) -- slightly different overheat logic
 	-- temporarily 'freezes' the heat gauge when fully overheated, code continues at SWEP.Hook_TranslateAnimation (dont fucking look at me like that)
 	local heat = wep:GetHeatAmount() / wep:GetProcessedValue("HeatCapacity", true)
 	if heat == 1 and wep:Clip1() != 0 then -- empty doesn't have a fix anim
 		return 0
 	end
 
-	--GetShootPos() is slightly more accurate, it checks when the view is in water, not just the character model but gameplay reason
 	-- extremely fast heat dissipation when in water
+	--GetShootPos() is slightly more accurate, it checks when the view is in water, not just the character model but gameplay reason
 	if bit.band(util.PointContents(wep:GetPos()), CONTENTS_WATER) == CONTENTS_WATER then
 		return 4
 	end
@@ -590,10 +590,9 @@ SWEP.BulletBones = { -- the bone that represents bullets in gun/mag
 SWEP.HideBones = {"uzi_magb", "uzi_bb"} 
 
 SWEP.Hook_TranslateAnimation = function(wep, curanim)
-	local owner = wep:GetOwner()
 	local heat = wep:GetHeatAmount() / wep:GetProcessedValue("HeatCapacity", true)
-							-- do i need to check this lol ?
-	if curanim == "fix" and IsValid(owner) then	-- remove a certain percentage of heat when playing overheat anim
+
+	if curanim == "fix" then	-- remove a certain percentage of heat when playing overheat anim
 		timer.Simple(28/30, function() -- manual delay cos i cant think of any other way
 				wep:SetHeatAmount(heat - 0.6)
 		end)
