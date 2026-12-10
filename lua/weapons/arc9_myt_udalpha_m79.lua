@@ -309,6 +309,7 @@ SWEP.Animations = {
 			{s = common .. "cloth_2.ogg",  t = 0},
 			{s = path .. "breaker_open.ogg",  t = 10/30},
 			{s = path .. "remove.ogg",  t = 12/30},
+			{s = path .. "gl_insert.ogg",  t = 8/30},
 			{s = path .. "breaker_close.ogg",  t = 16/30},
 		},
 		EjectAt = 8 / 40,
@@ -319,10 +320,10 @@ SWEP.Animations = {
 		Source = "reload",
 		IKTimeLine = {  { t = 0, lhik = 1, rhik = 0, }, { t = 1, lhik = 1, rhik = 1, },},
 		EventTable = {
-			{s = path .. "breaker_open.ogg",  t = 10/30},
+			{s = path .. "breaker_open.ogg",  t = 8/30},
 			{s = path .. "remove.ogg",  t = 25/30}, -- old sound sounds better imo
-			{s = path .. "gl_insert.ogg",  t = 48/30},
-			{s = path .. "breaker_close.ogg",  t = 70/30},
+			{s = path .. "gl_insert.ogg",  t = 44/30},
+			{s = path .. "breaker_close.ogg",  t = 68/30},
 			{s = common .. "shoulder.ogg",  t = 86/30},
 		},
 		FireASAP = true,

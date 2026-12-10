@@ -575,7 +575,7 @@ SWEP.Hook_TranslateAnimation = function(wep, curanim)
 
 	if curanim == "fix" then	-- remove a certain percentage of heat when playing overheat anim
 		timer.Simple(29/30, function() -- manual delay cos i cant think of any other way
-				wep:SetHeatAmount(heat - 0.35)
+				wep:SetHeatAmount(heat - 0.4)
 		end)
 	end
 end
