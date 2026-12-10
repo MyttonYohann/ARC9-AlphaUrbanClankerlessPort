@@ -215,8 +215,8 @@ SWEP.PeekAng = Angle(0, 0, -10)
 SWEP.BipodPos = Vector(-2.58, 0, 1)
 SWEP.BipodAng = Angle(0, 0, -5)
 
-SWEP.SprintAng = Angle(40, -15, -15)
-SWEP.SprintPos = Vector(3, 2, 0)
+SWEP.SprintPos = Vector(-0.5, -7, -3)
+SWEP.SprintAng = Angle(3.5, -7, -20)
 
 SWEP.ViewModelFOVBase = 70
 SWEP.ActivePos = Vector(0, -1, 0)
