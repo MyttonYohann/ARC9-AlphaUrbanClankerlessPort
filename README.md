@@ -56,7 +56,7 @@ This will only entails Decay for the forseeable future, it is very unlikely that
 ### Remove/Altered Features
  - General rules are if the Alpha/PreRelease version lack them, I'm not bothered adding, with some exceptions
  - Uses Left 4 Dead 2 (with a lot of initial facelift by sirgibsalot) assets again
- - Uses the old sounds rzenith made like pre covid
+ - Uses the old sounds rzenith made like pre covid, except the m79 because it had like 2 old sounds
  - Calibre Slot is removed
  - ReloadInSIght is removed, mate im lazy tbh, i edited A LOT of animations
  - Dragon Breath can be used on every type of shotgun but it will force the gun to be manual action (the m1014 even has its own anim set !)

@@ -198,8 +198,8 @@ SWEP.TracerColor = Color(255, 225, 200) -- Color of tracers. Only works if trace
 -------------------------- POSITIONS
 
 SWEP.IronSights = {
-	Pos = Vector(-2.72, -4, 1.23),
-	Ang = Angle(0,0,0),
+	Pos = Vector(-3.5, -8, 2.2),
+	Ang = Angle(0,-1.1,0),
 	Midpoint = { -- Where the gun should be at the middle of it's irons
 		Pos = Vector(0, 15, -4),
 		Ang = Angle(0, 0, -45),
@@ -269,9 +269,9 @@ SWEP.CamOffsetAng = Angle(0, 90, 90)
 local path1 = "arc9_ucalpha/870/"
 local path = "arc9_ucalpha/m79/"
 local common = "arc9_ucalpha/common/"
-SWEP.ShootSound = path .. "fire.ogg"
-SWEP.ShootSoundSilenced = path .. "fire_supp.ogg"
-SWEP.DistantShootSound = path .. "fire_dist.ogg"
+SWEP.ShootSound = path .. "gl_fire.ogg"
+--SWEP.ShootSoundSilenced = path .. "fire_supp.ogg" -- not real
+SWEP.DistantShootSound = path .. "gl_fire_dist.ogg"
 SWEP.DryFireSound =  path1 .. "eject.ogg"
 
 SWEP.FiremodeSound = "arc9/firemode.ogg"
@@ -288,8 +288,7 @@ SWEP.Animations = {
 	["ready"] = {
 		Source = "equip",
 		EventTable = {
-			{s = path1 .. "rack_1.ogg", t = 0.44},
-			{s = path .. "breechclose.ogg", t = 0.5},
+			{s = path .. "breaker_close.ogg",  t = 0/30},
 			{s = common .. "shoulder.ogg",  t = 0.75},
 		},
 		IKTimeLine = {
@@ -303,17 +302,14 @@ SWEP.Animations = {
 	},
 	["fire"] = {
 		Source = "fire",
-		EventTable = {
-			{s = path .. "mech.ogg", t = 0}, -- Not temporary
-			{s = path1 .. "eject.ogg", t = 0}, -- Not temporary
-		},
 	},
 	["cycle"] = {
 		Source = {"pump"},
 		EventTable = {
 			{s = common .. "cloth_2.ogg",  t = 0},
-			{s = path .. "open.ogg",  t = 10/30},
+			{s = path .. "breaker_open.ogg",  t = 10/30},
 			{s = path .. "remove.ogg",  t = 12/30},
+			{s = path .. "breaker_close.ogg",  t = 16/30},
 		},
 		EjectAt = 8 / 40,
 		FireASAP = true,
@@ -323,7 +319,11 @@ SWEP.Animations = {
 		Source = "reload",
 		IKTimeLine = {  { t = 0, lhik = 1, rhik = 0, }, { t = 1, lhik = 1, rhik = 1, },},
 		EventTable = {
-			{s = common .. "shoulder.ogg",  t = 0.4},
+			{s = path .. "breaker_open.ogg",  t = 10/30},
+			{s = path .. "remove.ogg",  t = 25/30}, -- old sound sounds better imo
+			{s = path .. "gl_insert.ogg",  t = 48/30},
+			{s = path .. "breaker_close.ogg",  t = 70/30},
+			{s = common .. "shoulder.ogg",  t = 86/30},
 		},
 		FireASAP = true,
 		RefillProgress = 20/30,
