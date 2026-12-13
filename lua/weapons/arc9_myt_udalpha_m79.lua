@@ -318,7 +318,7 @@ SWEP.Animations = {
 	},  
 	["reload_empty"] = {
 		Source = "reload",
-		IKTimeLine = {  { t = 0, lhik = 1, rhik = 0, }, { t = 1, lhik = 1, rhik = 1, },},
+		IKTimeLine = {  { t = 0, lhik = 1, rhik = 1, },{ t = 0.1, lhik = 1, rhik = 1, }, { t = 0.3, lhik = 0, rhik = 1, }, { t = 0.67, lhik = 0, rhik = 1, }, { t = 0.82, lhik = 1, rhik = 1, }, { t = 1, lhik = 1, rhik = 1, },},
 		EventTable = {
 			{s = path .. "breaker_open.ogg",  t = 8/30},
 			{s = path .. "remove.ogg",  t = 25/30}, -- old sound sounds better imo
@@ -330,10 +330,10 @@ SWEP.Animations = {
 		RefillProgress = 20/30,
 		MinProgress = 27/30,
 		MagSwapTime = 20/30,
-	},  
+	}, 
 	["reload_caseless"] = {
 		Source = "reload_caseless",
-		IKTimeLine = {  { t = 0, lhik = 1, rhik = 0, }, { t = 1, lhik = 1, rhik = 1, },},
+		IKTimeLine = {  { t = 0, lhik = 1, rhik = 1, },{ t = 0.18, lhik = 1, rhik = 1, }, { t = 0.4, lhik = 0, rhik = 1, }, { t = 0.6, lhik = 0, rhik = 1, }, { t = 0.75, lhik = 1, rhik = 1, }, { t = 1, lhik = 1, rhik = 1, },},
 		EventTable = {
 			{s = path .. "breaker_open.ogg",  t = 8/30},
 			{s = path .. "gl_insert.ogg",  t = 18/30},
