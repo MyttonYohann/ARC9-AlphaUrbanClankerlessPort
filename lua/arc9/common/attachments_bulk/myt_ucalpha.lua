@@ -1777,6 +1777,7 @@ ATT.Num = 20
 ATT.SpreadMult = 1.2
 ATT.RecoilUpMultMult = 2
 ATT.RecoilSideMultMult = 2.5
+ATT.SpreadMultSights = 70/30
 
 ATT.ShootSound = "arc9_ucalpha/m79/gl_fire_buck.ogg"
 ATT.DistantShootSound = "arc9_ucalpha/m79/gl_fire_buck_dist.ogg"
