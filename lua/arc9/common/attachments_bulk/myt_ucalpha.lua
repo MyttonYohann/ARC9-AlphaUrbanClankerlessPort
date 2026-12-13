@@ -1488,6 +1488,8 @@ ATT.DamageMinMult = 1.1
 ATT.RangeMinMult = 2
 ATT.RangeMaxMult = 3
 
+ATT.BarrelLengthAdd = 8
+
 ARC9.LoadAttachment(ATT, "myt_ucalpha_uzi_frame_patrol")
 
 ----------------------------------------------------------------------------------
@@ -1507,6 +1509,8 @@ ATT.RPMMult = 800/600
 
 ATT.LHIK = true
 ATT.LHIK_Priority = 0.01
+
+ATT.BarrelLengthAdd = -4
 
 ATT.Scale = 1
 ATT.ModelOffset = Vector(-23, -2.6, 3.6)
