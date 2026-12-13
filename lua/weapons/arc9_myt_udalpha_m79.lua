@@ -342,8 +342,10 @@ SWEP.Animations = {
 		IKTimeLine = { { t = 0, lhik = 1, rhik = 0, }, { t = 1, lhik = 1, rhik = 0, }, },
 		EventTable = {   
 			{s = common .. "cloth_2.ogg",  t = 0},
-			{s = path .. "breechload.ogg",  t = 12/30},
-			{s = path .. "breechclose.ogg",  t = 29/30},
+			{s = path .. "breaker_open.ogg",  t = 10/30},
+			{s = path .. "remove.ogg",  t = 12/30},
+			{s = path .. "gl_insert.ogg",  t = 34/30},
+			{s = path .. "breaker_close.ogg",  t = 64/30},
 		},
 		RestoreAmmo = 1,
 		RefillProgress = 29/30,
@@ -355,7 +357,7 @@ SWEP.Animations = {
 		},
 		EventTable = {   
 			{s = common .. "cloth_2.ogg",  t = 0},
-			{s = common .. "shotgun_insert_3.ogg",  t = 25/30},
+			{s = path .. "gl_insert.ogg",  t = 16/30},
 		},
 		RestoreAmmo = 1,
 		RefillProgress = 29/30,
@@ -367,7 +369,11 @@ SWEP.Animations = {
 		},
 		EventTable = {   
 			{s = common .. "cloth_2.ogg",  t = 0},
-			{s = common .. "shotgun_insert_3.ogg",  t = 25/30},
+			{s = path .. "breaker_open.ogg",  t = 10/30},
+			{s = path .. "remove.ogg",  t = 12/30},
+			{s = path .. "gl_insert.ogg",  t = 8/30},
+			{s = path .. "breaker_close.ogg",  t = 16/30},
+			{s = path .. "gl_insert.ogg",  t = 48/30},
 		},
 		RestoreAmmo = 1,
 		RefillProgress = 29/30,
@@ -376,7 +382,7 @@ SWEP.Animations = {
 		Source = "reload_2",
 		IKTimeLine = { { t = 0, lhik = 1, rhik = 0, },{ t = 1, lhik = 1, rhik = 0, },  },
 		EventTable = { 
-			{s = common .. "shotgun_insert_3.ogg",  t = 18/30},
+			{s = path .. "gl_insert.ogg",  t = 12/30},
 			--{s = common .. "cloth_4.ogg",  t = 0},
 		},
 		RefillProgress = 28 / 30,
@@ -387,7 +393,7 @@ SWEP.Animations = {
 		{ t = 0, lhik = 1, rhik = 0, },{ t = 1, lhik = 1, rhik = 0, },
 		},
 		EventTable = { 
-			{s = common .. "shotgun_insert_3.ogg",  t = 18/30},
+			{s = path .. "gl_insert.ogg",  t = 28/30},
 			{s = common .. "cloth_4.ogg",  t = 0},
 		},
 		RefillProgress = 20/30,
@@ -412,9 +418,6 @@ SWEP.Animations = {
 		{ t = 0.7, lhik = 1, rhik = 1, },{ t = 1, lhik = 1, rhik = 1, },
 		},
 		EventTable = {
-			{s = path1 .. "rack_1.ogg",  t = 6/30},
-			{s = path1 .. "eject.ogg",  t = 9/30},
-			{s = path1 .. "rack_2.ogg",  t = 12/30},
 			{s = common .. "shoulder.ogg",  t = 0.6},
 		},
 		FireASAP = true,
