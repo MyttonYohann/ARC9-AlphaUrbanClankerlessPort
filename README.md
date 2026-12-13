@@ -32,6 +32,11 @@ This will only entails Decay for the forseeable future, it is very unlikely that
  - Micro Frame does not disable stock attachment
  - New reload anim, with different type of bolt pull depend on mag types
  - Bashing animation, Micro Frame is considered pistol length
+ 
+**M79**
+ - Added Polymer as a stock option
+ - Added Alofs as a barrel option, it has all the same extended shotgun features
+ - Fixed the awful model scale like on god the old mod has some eregious cases but this was the worst
 
 ### New Features
  - Animation fixes and improvements
