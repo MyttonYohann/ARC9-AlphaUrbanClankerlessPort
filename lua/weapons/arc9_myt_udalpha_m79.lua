@@ -329,7 +329,7 @@ SWEP.Animations = {
 		FireASAP = true,
 		RefillProgress = 18/30,
 		MinProgress = 27/30,
-		MagSwapTime = 29/30,
+		MagSwapTime = 40/30,
 	}, 
 	["reload_caseless"] = {
 		Source = "reload_caseless",
@@ -449,7 +449,7 @@ SWEP.Hook_BlockHasAnimation = function (wep, anim) -- use normal bash fuction if
 	if anim == "bash" and wep:GetUBGL() then return false end
 end
 SWEP.BulletBones = {
-    [0] = "m79_grenade",
+    [1] = "m79_grenade",
 }
 
 --extended shotgun reload function, for alofs
