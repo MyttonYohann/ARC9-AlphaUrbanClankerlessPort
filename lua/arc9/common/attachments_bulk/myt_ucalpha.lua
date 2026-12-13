@@ -1672,8 +1672,16 @@ ATT.SortOrder = 10
 ATT.Category = "ucalpha_m79_barrel"
 ATT.ActivateElements = {"b_alofs"}
 
+ATT.ShotgunReload = true
+
 ATT.ClipSize = 3
-ATT.ChamberSize = 1
+ATT.ChamberSize = 1 -- really does not matter lol
+
+ATT.BulletBones = {
+    [2] = "m79_alofs_ammo",
+    [1] = "m79_alofs_ammo",
+    [0] = "m79_alofs_ammo",
+}
 
 ARC9.LoadAttachment(ATT, "myt_ucalpha_m79_barrel_alofs")
 --------------------------------------------------------------------------------------------------

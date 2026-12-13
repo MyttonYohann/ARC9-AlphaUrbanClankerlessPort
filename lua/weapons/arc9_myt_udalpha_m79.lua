@@ -334,14 +334,162 @@ SWEP.Animations = {
 	["bash"] = {
 		Source = {"melee"},
 		IKTimeLine = {{ t = 0, lhik = 1, rhik = 1, }, { t = 0.2, lhik = 1, rhik = 0, }, { t = 0.4, lhik = 1, rhik = 0, },{ t = 0.7, lhik = 1, rhik = 1, },},
-	},	
+	},
+
+
+	["reload_start_empty"] = {
+		Source = "reload_1_emp",
+		IKTimeLine = { { t = 0, lhik = 1, rhik = 0, }, { t = 1, lhik = 1, rhik = 0, }, },
+		EventTable = {   
+			{s = common .. "cloth_2.ogg",  t = 0},
+			{s = path .. "breechload.ogg",  t = 12/30},
+			{s = path .. "breechclose.ogg",  t = 29/30},
+		},
+		RestoreAmmo = 1,
+		RefillProgress = 29/30,
+	}, 
+	["reload_start"] = {
+		Source = "reload_1",
+		IKTimeLine = {
+		{ t = 0, lhik = 1, rhik = 1, }, { t = 0.1, lhik = 1, rhik = 0, }, { t = 0.3, lhik = 1, rhik = 0, },{ t = 1, lhik = 1, rhik = 0, },
+		},
+		EventTable = {   
+			{s = common .. "cloth_2.ogg",  t = 0},
+			{s = common .. "shotgun_insert_3.ogg",  t = 25/30},
+		},
+		RestoreAmmo = 1,
+		RefillProgress = 29/30,
+	},  
+	["reload_start_unchambered"] = {
+		Source = "reload_1_dry",
+		IKTimeLine = {
+		{ t = 0, lhik = 1, rhik = 1, }, { t = 0.1, lhik = 1, rhik = 0, }, { t = 0.3, lhik = 1, rhik = 0, },{ t = 1, lhik = 1, rhik = 0, },
+		},
+		EventTable = {   
+			{s = common .. "cloth_2.ogg",  t = 0},
+			{s = common .. "shotgun_insert_3.ogg",  t = 25/30},
+		},
+		RestoreAmmo = 1,
+		RefillProgress = 29/30,
+	},   
+	["reload_insert"] = {
+		Source = "reload_2",
+		IKTimeLine = { { t = 0, lhik = 1, rhik = 0, },{ t = 1, lhik = 1, rhik = 0, },  },
+		EventTable = { 
+			{s = common .. "shotgun_insert_3.ogg",  t = 18/30},
+			--{s = common .. "cloth_4.ogg",  t = 0},
+		},
+		RefillProgress = 28 / 30,
+	},
+	["reload_emptoloop"] = {
+		Source = {"reload_2_emp"},
+		IKTimeLine = {
+		{ t = 0, lhik = 1, rhik = 0, },{ t = 1, lhik = 1, rhik = 0, },
+		},
+		EventTable = { 
+			{s = common .. "shotgun_insert_3.ogg",  t = 18/30},
+			{s = common .. "cloth_4.ogg",  t = 0},
+		},
+		RefillProgress = 20/30,
+		MagSwapTime = 26/30,
+	},
+	["reload_finish"] = {
+		Source = "reload_3",
+		IKTimeLine = {
+		{ t = 0, lhik = 1, rhik = 0, },
+		{ t = 0.1, lhik = 1, rhik = 0, }, { t = 0.4, lhik = 1, rhik = 1, },{ t = 1, lhik = 1, rhik = 1, },
+		},
+		EventTable = {
+			{s = common .. "shoulder.ogg",  t = 0.4},
+		},
+		FireASAP = true,
+		MinProgress = 9/30, 
+	},  
+	["reload_end_empty"] = {
+		Source = "reload_3_emp",
+		IKTimeLine = {
+		{ t = 0, lhik = 1, rhik = 0, },	{ t = 0.3, lhik = 1, rhik = 0, }, 
+		{ t = 0.7, lhik = 1, rhik = 1, },{ t = 1, lhik = 1, rhik = 1, },
+		},
+		EventTable = {
+			{s = path1 .. "rack_1.ogg",  t = 6/30},
+			{s = path1 .. "eject.ogg",  t = 9/30},
+			{s = path1 .. "rack_2.ogg",  t = 12/30},
+			{s = common .. "shoulder.ogg",  t = 0.6},
+		},
+		FireASAP = true,
+		MinProgress = 24/40, 
+		RefillProgress = 24/40,
+		EjectAt = 9/30,
+	},  
 }
+
 SWEP.Hook_BlockHasAnimation = function (wep, anim) -- use normal bash fuction if in UBGL
 	if anim == "bash" and wep:GetUBGL() then return false end
 end
 SWEP.BulletBones = {
     [0] = "m79_grenade",
 }
+
+--extended shotgun reload function, for alofs
+SWEP.Bodge_Cycle = 0		-- check
+SWEP.Bodge_Reload = 0		-- anim state
+SWEP.Hook_Think = function(wep) 
+	-- for reloading when the gun is not chambered (uncycled, holding down the attack button)
+	if wep.Bodge_Cycle == 1 and !wep:GetUBGL() then
+		-- uncycled state kinda disables the whole primary attack function so i cant use Hook_PrimaryAttack
+		if wep:GetOwner():KeyPressed(IN_ATTACK) then
+			wep:SetNeedsCycle(false)
+		end
+	end
+end 
+
+SWEP.Hook_BlockAnimation = function(wep, curanim)
+	if wep.Bodge_Cycle == 1 and !wep:GetUBGL() then
+		if	curanim == "cycle"			then return true end
+	end	
+end
+SWEP.Hook_TranslateAnimation = function(wep, curanim)
+	-- only checking the gun not the ubgl, probably redundant
+	if wep:GetUBGL() then return end
+
+	-- uncycled state check
+	if wep:Clip1() == 0 then
+		if	curanim == "reload_start" or "reload_start_unchambered" then wep.Bodge_Reload = 1	end
+	end
+	if wep:Clip1() != 0 then
+		if	curanim == "reload_start" 	then wep.Bodge_Reload = 0	end
+	end
+	if wep:GetNeedsCycle() then
+		if	curanim == "reload_start" 	then 
+			wep.Bodge_Cycle = 1
+			wep.Bodge_Reload = 1
+			return "reload_start_unchambered"
+		end
+	end
+
+	-- normal state check
+	if (!wep:GetNeedsCycle() and curanim == "reload_start") or curanim == "fire" then -- check for fire anim instead of using Hook_PrimaryAttack because that also calls when melee
+		wep.Bodge_Cycle = 0
+		wep.Bodge_GhostLoad = 0
+	end
+
+	-- extended anim transition for empty reload
+	if	wep:Clip1() == 1 and !wep:HasElement("is_pumpaction") then -- only for semi, pump uses a different logic
+		if curanim == "reload_finish"		then return "reload_end_empty"	end	-- empty to end, skipping insert
+		if curanim == "reload_insert" 		then return "reload_emptoloop"	end	-- empty to insert loop
+	end
+
+	-- special anim if uncycled when holstered
+	if curanim == "holster" and wep:GetNeedsCycle() then
+		wep:SetNeedsCycle(false)
+		wep.Bodge_StoreCycle = 1
+	end
+	if curanim == "draw" and wep.Bodge_StoreCycle == 1 then 
+		wep.Bodge_StoreCycle = 0
+		return "equip"
+	end
+end
 -------------------------- ATTACHMENTS
 
 SWEP.DefaultBodygroups = "00000000000000"
