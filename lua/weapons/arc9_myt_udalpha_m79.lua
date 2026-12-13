@@ -314,7 +314,7 @@ SWEP.Animations = {
 		},
 		EjectAt = 8 / 40,
 		FireASAP = true,
-		MinProgress = 24/40,
+		MinProgress = 20/30,
 	},  
 	["reload_empty"] = {
 		Source = "reload",
@@ -348,7 +348,7 @@ SWEP.Animations = {
 			{s = path .. "breaker_close.ogg",  t = 64/30},
 		},
 		RestoreAmmo = 1,
-		RefillProgress = 29/30,
+		RefillProgress = 10/30,
 	}, 
 	["reload_start"] = {
 		Source = "reload_1",
@@ -357,7 +357,7 @@ SWEP.Animations = {
 		},
 		EventTable = {   
 			{s = common .. "cloth_2.ogg",  t = 0},
-			{s = path .. "gl_insert.ogg",  t = 16/30},
+			{s = path .. "gl_insert.ogg",  t = 17/30},
 		},
 		RestoreAmmo = 1,
 		RefillProgress = 29/30,
@@ -396,8 +396,8 @@ SWEP.Animations = {
 			{s = path .. "gl_insert.ogg",  t = 28/30},
 			{s = common .. "cloth_4.ogg",  t = 0},
 		},
-		RefillProgress = 20/30,
-		MagSwapTime = 26/30,
+		RefillProgress = 28/30,
+		MagSwapTime = 20/30,
 	},
 	["reload_finish"] = {
 		Source = "reload_3",
@@ -409,7 +409,7 @@ SWEP.Animations = {
 			{s = common .. "shoulder.ogg",  t = 0.4},
 		},
 		FireASAP = true,
-		MinProgress = 9/30, 
+		MinProgress = 20/30, 
 	},  
 	["reload_end_empty"] = {
 		Source = "reload_3_emp",
