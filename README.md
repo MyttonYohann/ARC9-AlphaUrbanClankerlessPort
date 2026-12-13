@@ -10,12 +10,11 @@ This will only entails Decay for the forseeable future, it is very unlikely that
 ## Changed Stuff
 
 **M1014**
- - New Forend slot with options to convert to a pump action
- - One new Barrel attachment, heatshield + bayonet
+ - New Forend attachment with options to convert to a pump action
+ - Added Bayonet + Heatshield as a Barrel attachment
  - More Stock attachments
  - More Ammo Tube attachments
  - To not bore you with the technicallity, the transitions between reload states are MUCH smoother now
- - Bash animations
  - Actual ghost load animations
 
 **Glock 17**
@@ -28,22 +27,22 @@ This will only entails Decay for the forseeable future, it is very unlikely that
 **UZI**
  - Removed Carbine Barrel, Civvy now has a wooden handguard
  - 16-Round is now 21, 41-Round is now 42
- - Added a high damage 16-Round option
+ - Added a high damage 16-Round Magazine attachment
  - Micro Frame does not disable stock attachment
- - New reload anim, with different type of bolt pull depend on mag types
- - Bashing animation, Micro Frame is considered pistol length
+ - New reload anim, with different type of bolt pulls depend on mag types
  
 **M79**
- - Added Polymer as a stock option
- - Added Alofs as a barrel option, it has all the same extended shotgun features
+ - Added Polymer as a Stock attachment
+ - Added Alofs as a Barrel attachment, has all of the extended shotgun features
  - Fixed the awful model scale like on god the old mod has some eregious cases but this was the worst
 
 ### New Features
  - Animation fixes and improvements
  - Fixed up the unfinished Underbarrel RPG
+ - Bash animation for every weapon, some also has a pistol version
 
 **Changes to Overheat**
- - After 50%, bashing will deals extra fire damage
+ - After ~50% (varies for weapons), bashing will deals extra fire damage
  - Max overheat will not cool down the gun until the fix anim is played
  - Fixing will immediately reduce a flat percentage (around 35%) before cooling
 

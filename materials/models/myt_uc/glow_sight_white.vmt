@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+    $basetexture "vgui/white"
+    $color2 "{220 220 220}"
+
+	$selfillum 1
+}
