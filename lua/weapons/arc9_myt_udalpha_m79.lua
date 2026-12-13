@@ -401,6 +401,7 @@ SWEP.Animations = {
 			--{s = common .. "cloth_4.ogg",  t = 0},
 		},
 		RefillProgress = 28 / 30,
+		MagSwapTime = 28/30, -- this also controls the transitional anim below
 	},
 	["reload_emptoloop"] = {
 		Source = {"reload_2_emp"},
@@ -411,7 +412,8 @@ SWEP.Animations = {
 			{s = path .. "gl_insert.ogg",  t = 28/30},
 			{s = common .. "cloth_4.ogg",  t = 0},
 		},
-		RefillProgress = 28/30,
+		RefillProgress = 1/30,
+		MinProgressTime = 28/30,
 		NoMagSwap = true,
 	},
 	["reload_finish"] = {
