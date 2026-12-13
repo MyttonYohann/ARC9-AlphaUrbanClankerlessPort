@@ -253,15 +253,15 @@ SWEP.BarrelLength = 52
 SWEP.MuzzleParticle = "muzzleflash_m79"
 SWEP.MuzzleEffectQCA = 1
 
-SWEP.CaseEffectQCA = 1
-SWEP.ShellModel = "models/weapons/shotgun_shell.mdl"
+SWEP.CaseEffectQCA = 2
+SWEP.ShellModel = "models/items/ar2_grenade.mdl" -- placeholder
 SWEP.ShellCorrectAng = Angle(0, 0, 0)
-SWEP.ShellScale = 0.5
+SWEP.ShellScale = 1
 SWEP.ShellPhysBox = Vector(0.5, 0.5, 2)
 SWEP.NoShellEject = false
 SWEP.NoShellEjectManualAction = true
 
-SWEP.CamQCA = 2
+SWEP.CamQCA = 3
 SWEP.CamOffsetAng = Angle(0, 90, 90)
 
 -------------------------- SOUNDS
@@ -312,7 +312,7 @@ SWEP.Animations = {
 			{s = path .. "gl_insert.ogg",  t = 8/30},
 			{s = path .. "breaker_close.ogg",  t = 16/30},
 		},
-		EjectAt = 8 / 40,
+		EjectAt = 16 / 40,
 		FireASAP = true,
 		MinProgress = 20/30,
 	},  
@@ -364,6 +364,7 @@ SWEP.Animations = {
 		RestoreAmmo = 1,
 		RefillProgress = 10/30,
 		NoMagSwap = true,
+		EjectAt = 16 / 40,
 	}, 
 	["reload_start"] = {
 		Source = "reload_1",
@@ -392,6 +393,7 @@ SWEP.Animations = {
 		},
 		RestoreAmmo = 1,
 		RefillProgress = 29/30,
+		EjectAt = 16 / 40,
 	},   
 	["reload_insert"] = {
 		Source = "reload_2",
@@ -440,7 +442,6 @@ SWEP.Animations = {
 		FireASAP = true,
 		MinProgress = 24/40, 
 		RefillProgress = 24/40,
-		EjectAt = 9/30,
 	},  
 }
 
