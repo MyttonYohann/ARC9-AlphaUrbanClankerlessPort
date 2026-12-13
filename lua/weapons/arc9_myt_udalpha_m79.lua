@@ -327,9 +327,9 @@ SWEP.Animations = {
 			{s = common .. "shoulder.ogg",  t = 86/30},
 		},
 		FireASAP = true,
-		RefillProgress = 20/30,
+		RefillProgress = 18/30,
 		MinProgress = 27/30,
-		MagSwapTime = 20/30,
+		MagSwapTime = 29/30,
 	}, 
 	["reload_caseless"] = {
 		Source = "reload_caseless",
@@ -363,6 +363,7 @@ SWEP.Animations = {
 		},
 		RestoreAmmo = 1,
 		RefillProgress = 10/30,
+		NoMagSwap = true,
 	}, 
 	["reload_start"] = {
 		Source = "reload_1",
@@ -411,7 +412,7 @@ SWEP.Animations = {
 			{s = common .. "cloth_4.ogg",  t = 0},
 		},
 		RefillProgress = 28/30,
-		MagSwapTime = 20/30,
+		NoMagSwap = true,
 	},
 	["reload_finish"] = {
 		Source = "reload_3",
