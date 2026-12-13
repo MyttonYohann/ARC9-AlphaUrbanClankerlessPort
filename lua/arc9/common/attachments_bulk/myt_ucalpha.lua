@@ -1733,3 +1733,53 @@ ATT.Category = "ucalpha_m79_stock"
 ATT.ActivateElements = {"s_2"}
 
 ARC9.LoadAttachment(ATT, "myt_ucalpha_m79_stock_short")
+--------------------------------------------------------------------------------------------------
+----------------
+-- Stock --
+----------------
+--------------------------------------------------------------------------------------------------
+
+ATT = {}
+
+ATT.PrintName = [[Caseless Munition]]
+ATT.CompactName = [[A. VOG]]
+ATT.Icon = Material("myt_uc/att_blank.png", "mips smooth")
+ATT.Description = [[Load
+]]
+
+ATT.SortOrder = 1
+ATT.Category = "ucalpha_ammo_gl"
+ATT.ActivateElements = {"a_vog"}
+ATT.ShootEnt = "arc9_ucalpha_vog"
+ATT.ShellModel = nil
+
+ATT.Hook_TranslateAnimation = function(wep, curanim)
+	if	curanim == "reload_empty" 	then	return "reload_caseless"	end
+end
+
+ARC9.LoadAttachment(ATT, "myt_ucalpha_m79_ammo_vog")
+--------------------------------------------------------------------------------------------------
+
+ATT = {}
+
+ATT.PrintName = [[0 Gauge Buckshot]]
+ATT.CompactName = [[A. BUCK]]
+ATT.Icon = Material("myt_uc/att_blank.png", "mips smooth")
+ATT.Description = [[Lever action innit
+]]
+
+ATT.SortOrder = 1
+ATT.Category = "ucalpha_ammo_gl"
+ATT.ActivateElements = {"a_sg"}
+
+ATT.ShootEnt = false
+ATT.Num = 20
+ATT.SpreadMult = 1.2
+ATT.RecoilUpMultMult = 2
+ATT.RecoilSideMultMult = 2.5
+
+ATT.ShootSound = "arc9_ucalpha/m79/gl_fire_buck.ogg"
+ATT.DistantShootSound = "arc9_ucalpha/m79/gl_fire_buck_dist.ogg"
+
+ARC9.LoadAttachment(ATT, "myt_ucalpha_m79_ammo_sg")
+--------------------------------------------------------------------------------------------------

@@ -43,11 +43,11 @@ SWEP.MirrorVMWMHeldOnly = false
 
 -------------------------- DAMAGE PROFILE
 
-SWEP.DamageMax = 20 -- 5 pellets to kill
-SWEP.DamageMin = 10 -- land 10 pellets to kill
+SWEP.DamageMax = 18 -- 5 pellets to kill
+SWEP.DamageMin = 6 -- land 10 pellets to kill
 
-SWEP.RangeMin = 20 / ARC9.HUToM
-SWEP.RangeMax = 100 / ARC9.HUToM
+SWEP.RangeMin = 10 / ARC9.HUToM
+SWEP.RangeMax = 50 / ARC9.HUToM
 
 SWEP.Penetration = 1 -- Units of wood that can be penetrated by this gun.
 
@@ -331,6 +331,20 @@ SWEP.Animations = {
 		MinProgress = 27/30,
 		MagSwapTime = 20/30,
 	},  
+	["reload_caseless"] = {
+		Source = "reload_caseless",
+		IKTimeLine = {  { t = 0, lhik = 1, rhik = 0, }, { t = 1, lhik = 1, rhik = 1, },},
+		EventTable = {
+			{s = path .. "breaker_open.ogg",  t = 8/30},
+			{s = path .. "gl_insert.ogg",  t = 18/30},
+			{s = path .. "breaker_close.ogg",  t = 42/30},
+			{s = common .. "shoulder.ogg",  t = 60/30},
+		},
+		FireASAP = true,
+		RefillProgress = 20/30,
+		MinProgress = 27/30,
+		MagSwapTime = 20/30,
+	},  
 	["bash"] = {
 		Source = {"melee"},
 		IKTimeLine = {{ t = 0, lhik = 1, rhik = 1, }, { t = 0.2, lhik = 1, rhik = 0, }, { t = 0.4, lhik = 1, rhik = 0, },{ t = 0.7, lhik = 1, rhik = 1, },},
@@ -500,8 +514,11 @@ SWEP.DefaultBodygroups = "00000000000000"
 SWEP.AttachmentElements = {
 	["s_1"] = 	{ Bodygroups = { {2, 1}, },},   
 	["s_2"] = 	{ Bodygroups = { {2, 2}, },},   
+
+	["a_sg"] = 	{ Bodygroups = { {1, 1}, },},   
+	["a_vog"] = { Bodygroups = { {1, 2}, },},   
 	
-	["b_alofs"] = 	{ Bodygroups = { {6, 1}, },},   
+	["b_alofs"] = 	{ Bodygroups = { {6, 1}, {8, 1}, },},   
 	["b_short"] = 	{ Bodygroups = { {3, 1}, },	AttPosMods = { [1] = { Pos = Vector(0, -3.55, 0), } }	},
 
 	["fg_def"] = 	{ Bodygroups = { {5, 1}, },}, 
@@ -514,6 +531,9 @@ SWEP.Hook_ModifyBodygroups = function(wep, data)
 
 	if wep:HasElement("b_short") then model:SetBodygroup(3,1) end
 	if wep:HasElement("s_1") and !wep:HasElement("b_short") then model:SetBodygroup(3,2) end
+
+	if wep:HasElement("b_alofs") and wep:HasElement("a_sg") then model:SetBodygroup(8,2) end
+	if wep:HasElement("b_alofs") and wep:HasElement("a_vog") then model:SetBodygroup(8,3) end
 
 	-- ziptied
 	if wep:HasElement("rail_def") then model:SetBodygroup(7,1) end
