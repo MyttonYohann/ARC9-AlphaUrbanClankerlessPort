@@ -1687,6 +1687,16 @@ ATT.BulletBones = {
     [0] = "m79_alofs_ammo",
 }
 
+ATT.LHIK = true -- the fucking thumb sticking out 
+ATT.LHIK_Priority = 0.01
+--ATT.DeployTimeMult = 1.4 -- does this fucking work
+ATT.Scale = 1
+ATT.ModelOffset = Vector(-23.5, -3.4, 3.3)
+ATT.ModelAngleOffset = Angle(0, 0, 0)
+ATT.PreBashTime = 0.25
+ATT.PostBashTime = 0.5
+ATT.Model = "models/weapons/arc9/myt_uc/atts/c_m79_short_lhik.mdl"
+
 ARC9.LoadAttachment(ATT, "myt_ucalpha_m79_barrel_alofs")
 --------------------------------------------------------------------------------------------------
 
