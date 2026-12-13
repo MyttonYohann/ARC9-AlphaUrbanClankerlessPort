@@ -1669,7 +1669,9 @@ ATT = {}
 ATT.PrintName = [[Alofs Configuration]]
 ATT.CompactName = [[B. Alofs]]
 ATT.Icon = Material("myt_uc/att_blank.png", "mips smooth")
-ATT.Description = [[nope, china lake still too expensive
+ATT.Description = [[Oversized alofs tube with a magic ejector what automatically extract those big spent spells that definitely would not work. Held together by zipties and a dream.
+
+Stores 3 more bullets in a second repurposed chamber tube.
 ]]
 
 ATT.SortOrder = 10
@@ -1705,7 +1707,7 @@ ATT = {}
 ATT.PrintName = [[Sawnoff Barrel]]
 ATT.CompactName = [[B. Short]]
 ATT.Icon = Material("myt_uc/att_blank.png", "mips smooth")
-ATT.Description = [[Penzannce Limited
+ATT.Description = [[Penzannce Limited. This short barrel improves agility at the cost of precision and projectile range.
 ]]
 
 ATT.SortOrder = 1
@@ -1734,12 +1736,15 @@ ATT = {}
 ATT.PrintName = [[Polymer Stock]]
 ATT.CompactName = [[S. Poly]]
 ATT.Icon = Material("myt_uc/att_blank.png", "mips smooth")
-ATT.Description = [[Penzannce Polytechnics
+ATT.Description = [[Penzannce Polytechnics. Replaced ALL of the wood with polymer material, drastically reduces the weight but adds quite a hefty kick back.
 ]]
 
 ATT.SortOrder = 2
 ATT.Category = "ucalpha_m79_stock"
 ATT.ActivateElements = {"s_1"}
+
+ATT.RecoilMult = 1.25
+ATT.AimDownSightsTimeMult = 0.9
 
 ARC9.LoadAttachment(ATT, "myt_ucalpha_m79_stock_poly")
 --------------------------------------------------------------------------------------------------
@@ -1749,12 +1754,17 @@ ATT = {}
 ATT.PrintName = [[Sawnoff Stock]]
 ATT.CompactName = [[B. Short]]
 ATT.Icon = Material("myt_uc/att_blank.png", "mips smooth")
-ATT.Description = [[The Red Admiral
+ATT.Description = [[Sawing off the wooden stock and leaving only a grip massively increases the agility of the weapon, but also makes it difficult to fire accurately or controllably.
 ]]
 
 ATT.SortOrder = 1
 ATT.Category = "ucalpha_m79_stock"
 ATT.ActivateElements = {"s_2"}
+
+ATT.SpreadMult = 1.1
+ATT.RecoilMult = 1.5
+ATT.AimDownSightsTimeMult = 0.75
+ATT.SwayMult = 3
 
 ARC9.LoadAttachment(ATT, "myt_ucalpha_m79_stock_short")
 --------------------------------------------------------------------------------------------------
@@ -1768,7 +1778,8 @@ ATT = {}
 ATT.PrintName = [[Caseless Munition]]
 ATT.CompactName = [[A. VOG]]
 ATT.Icon = Material("myt_uc/att_blank.png", "mips smooth")
-ATT.Description = [[Load
+ATT.Description = [[Russian caseless VOG-25 grenades converted for use in regular tubes.
+Without the need to remove an empty case, these can be reloaded faster; but the caseless design also means less propellant and less explosive power.
 ]]
 
 ATT.SortOrder = 1
@@ -1789,7 +1800,7 @@ ATT = {}
 ATT.PrintName = [[0 Gauge Buckshot]]
 ATT.CompactName = [[A. BUCK]]
 ATT.Icon = Material("myt_uc/att_blank.png", "mips smooth")
-ATT.Description = [[Lever action innit
+ATT.Description = [[Oversized buckshot at effectively 0 gauge for close encounters.
 ]]
 
 ATT.SortOrder = 1
@@ -1799,8 +1810,8 @@ ATT.ActivateElements = {"a_sg"}
 ATT.ShootEnt = false
 ATT.Num = 20
 ATT.SpreadMult = 1.2
-ATT.RecoilUpMultMult = 2
-ATT.RecoilSideMultMult = 2.5
+ATT.RecoilUpMult = 2
+ATT.RecoilSideMult = 2.5
 ATT.SpreadMultSights = 70/30
 
 ATT.ShootSound = "arc9_ucalpha/m79/gl_fire_buck.ogg"
