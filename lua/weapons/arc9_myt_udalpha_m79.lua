@@ -316,6 +316,19 @@ SWEP.Animations = {
 		FireASAP = true,
 		MinProgress = 20/30,
 	},  
+	["cycle_sights"] = {
+		Source = {"pump_iron"},
+		EventTable = {
+			{s = common .. "cloth_2.ogg",  t = 0},
+			{s = path .. "breaker_open.ogg",  t = 10/30},
+			{s = path .. "remove.ogg",  t = 12/30},
+			{s = path .. "gl_insert.ogg",  t = 8/30},
+			{s = path .. "breaker_close.ogg",  t = 16/30},
+		},
+		EjectAt = 16 / 40,
+		FireASAP = true,
+		MinProgress = 20/30,
+	},  
 	["reload_empty"] = {
 		Source = "reload",
 		IKTimeLine = {  { t = 0, lhik = 1, rhik = 1, },{ t = 0.1, lhik = 1, rhik = 1, }, { t = 0.3, lhik = 0, rhik = 1, }, { t = 0.67, lhik = 0, rhik = 1, }, { t = 0.82, lhik = 1, rhik = 1, }, { t = 1, lhik = 1, rhik = 1, },},
@@ -508,7 +521,7 @@ SWEP.Hook_TranslateAnimation = function(wep, curanim)
 	end
 	if curanim == "draw" and wep.Bodge_StoreCycle == 1 then 
 		wep.Bodge_StoreCycle = 0
-		return "equip"
+		return "ready"
 	end
 end
 -------------------------- ATTACHMENTS
