@@ -17,10 +17,13 @@ SWEP.Trivia = {
 }
 
 SWEP.Credits = {
+	["Extra Lua"] = [[Mytton]],
+	["Assets"] = [[l4D2 fixed up by Sirgibsalot, extra kitbash by Mytton]],
+	["Animation"] = [[Partexedd (? i dont actually know), ghost load by Mytton]],
+	["Sounds"] = [[RZenith]],
 }
 
 SWEP.Description = [[Semi-automatic shotgun. Can be (forced) converted to pump-action.]]
-
 SWEP.ViewModel = "models/weapons/arc9/myt_uc/c_m1014.mdl"
 SWEP.WorldModel = "models/weapons/arc9/myt_uc/c_m1014.mdl"
 

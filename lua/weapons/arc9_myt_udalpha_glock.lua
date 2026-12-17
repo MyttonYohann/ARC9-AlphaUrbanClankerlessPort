@@ -17,6 +17,10 @@ SWEP.Trivia = {
 }
 
 SWEP.Credits = {
+	["Extra Lua"] = [[Mytton]],
+	["Assets"] = [[L4D2 fixed up by Sirgibsalot, extra kitbash by Mytton]],
+	["Animation"] = [[Partexedd (bash anim by Harrimator) edited by Mytton]],
+	["Sounds"] = [[RZenith]],
 }
 
 SWEP.Description = [[It's in every bloody game.]]

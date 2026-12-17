@@ -17,6 +17,10 @@ SWEP.Trivia = {
 }
 
 SWEP.Credits = {
+	["Extra Lua"] = [[Mytton]],
+	["Assets"] = [[l4D2 fixed up by Sirgibsalot, original micro and mini frame kitbash by Hugo (im pretty sure?), extra kitbash by Mytton]],
+	["Animation"] = [[Partexedd, edited by Mytton]],
+	["Sounds"] = [[RZenith, .41AE remix by Mytton]],
 }
 
 SWEP.Description = [[The Goyim]]

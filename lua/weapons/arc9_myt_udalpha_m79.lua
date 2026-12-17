@@ -13,10 +13,14 @@ SWEP.Class = "Grenade Launcher"
 SWEP.Trivia = {
 	["Country of Origin"] = [[USA]],
 	["Manufacturer"] = [[i dont bloody know]],
-	["Calibre"] = "40mm",
+	["Calibre"] = "40x46mm",
 }
 
 SWEP.Credits = {
+	["Grenade Lua"] = [[mate, they didnt have a detailed credit list but im pretty sure its 8Z]],
+	["Assets"] = [[L4D2 fixed up by Sirgibsalot, alofs by Mytton]],
+	["Animation"] = [[Partexedd, alofs by Mytton]],
+	["Sounds"] = [[RZenith]],
 }
 
 SWEP.Description = [[Single-shot 40mm grenade launcher intended to provide infantry with portable long-range explosive firepower. Accurate, flexible and reliable.]]
