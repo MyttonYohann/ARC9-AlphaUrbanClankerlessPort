@@ -20,7 +20,7 @@ SWEP.Credits = {
 	["Extra Lua"] = [[Mytton]],
 	["Assets"] = [[l4D2 fixed up by Sirgibsalot, original micro and mini frame kitbash by Hugo (im pretty sure?), extra kitbash by Mytton]],
 	["Animation"] = [[Partexedd, edited by Mytton]],
-	["Sounds"] = [[RZenith, .41AE remix by Mytton]],
+	["Sounds"] = [[rzenith, .41AE remix by Mytton]],
 }
 
 SWEP.Description = [[The Goyim]]
@@ -30,6 +30,7 @@ SWEP.WorldModel = "models/weapons/arc9/myt_uc/c_uzi.mdl"
 SWEP.Slot = 2
  
 SWEP.MirrorVMWM = true
+SWEP.NoTPIKVMPos = true
 --SWEP.WorldModelMirror = "models/weapons/arc9/myt_uc/c_uzi.mdl"
 SWEP.WorldModelOffset = {
 	Pos = Vector(0, 0, 0),
@@ -42,7 +43,7 @@ SWEP.WorldModelOffset = {
 
 	Scale = 1
 }
-SWEP.MirrorVMWMHeldOnly = false
+--SWEP.MirrorVMWMHeldOnly = false
 
 -------------------------- DAMAGE PROFILE
 

@@ -20,7 +20,7 @@ SWEP.Credits = {
 	["Grenade Lua"] = [[mate, they didnt have a detailed credit list but im pretty sure its 8Z]],
 	["Assets"] = [[L4D2 fixed up by Sirgibsalot, alofs by Mytton]],
 	["Animation"] = [[Partexedd, alofs by Mytton]],
-	["Sounds"] = [[RZenith]],
+	["Sounds"] = [[rzenith]],
 }
 
 SWEP.Description = [[Single-shot 40mm grenade launcher intended to provide infantry with portable long-range explosive firepower. Accurate, flexible and reliable.]]
@@ -616,7 +616,7 @@ SWEP.Attachments = {
 	},
 	{
 		PrintName = "Ammo Type",
-		DefaultName = "12 Gauge",
+		DefaultName = "40x46mm HE",
 
 		--ExcludeElements = {""},
 		Category = {"ucalpha_ammo_gl"},

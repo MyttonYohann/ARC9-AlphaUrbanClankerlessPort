@@ -20,7 +20,7 @@ SWEP.Credits = {
 	["Extra Lua"] = [[Mytton]],
 	["Assets"] = [[l4D2 fixed up by Sirgibsalot, extra kitbash by Mytton]],
 	["Animation"] = [[Partexedd (? i dont actually know), ghost load by Mytton]],
-	["Sounds"] = [[RZenith]],
+	["Sounds"] = [[rzenith]],
 }
 
 SWEP.Description = [[Semi-automatic shotgun. Can be (forced) converted to pump-action.]]
