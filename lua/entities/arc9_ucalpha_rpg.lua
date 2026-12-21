@@ -4,8 +4,8 @@ ENT.Base = "arc9_ucalpha_riflegrenade"
 ENT.PrintName = "40mm HE"
 
 ENT.GrenadeDamage = 250
-ENT.GrenadeRadius = 500
-ENT.DragCoefficient = 0
+ENT.GrenadeRadius = 600
+ENT.DragCoefficient = 0.02
 
 ENT.Model = "models/weapons/arc9/myt_uc/casing_rpg.mdl"
 

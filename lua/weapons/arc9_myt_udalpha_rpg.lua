@@ -47,6 +47,7 @@ SWEP.MirrorVMWMHeldOnly = false
 
 -------------------------- DAMAGE PROFILE
 
+-- back blast
 SWEP.Hook_PrimaryAttack = function(wep)
 	local owner = wep:GetOwner()
 	local d = DamageInfo()
@@ -63,7 +64,7 @@ SWEP.Hook_PrimaryAttack = function(wep)
 	end
 end
 
-
+-- these dont matter btw
 SWEP.DamageMax = 18 -- 5 pellets to kill
 SWEP.DamageMin = 6 -- land 10 pellets to kill
 
@@ -126,7 +127,7 @@ SWEP.Recoil = 4
 
 -- These multipliers affect the predictible recoil by making the pattern taller, shorter, wider, or thinner.
 SWEP.RecoilUp = 1 -- Multiplier for vertical recoil
-SWEP.RecoilSide = 0.25 -- Multiplier for vertical recoil
+SWEP.RecoilSide = 2 -- Multiplier for vertical recoil
 
 SWEP.RecoilPerShot = 0.24
 
@@ -175,9 +176,9 @@ SWEP.PrimaryBash = false
 
 SWEP.BashDamage = 20
 SWEP.BashLungeRange = 0
-SWEP.BashRange = 80
-SWEP.PreBashTime = 0.18
-SWEP.PostBashTime = 0.5
+SWEP.BashRange = 50
+SWEP.PreBashTime = 0.25
+SWEP.PostBashTime = 0.55
 SWEP.BashWhileSprint = true
 SWEP.ShootWhileSprint = true
 SWEP.DynamicConditions = {
@@ -204,7 +205,7 @@ SWEP.TracerColor = Color(255, 225, 200) -- Color of tracers. Only works if trace
 -------------------------- POSITIONS
 
 SWEP.IronSights = {
-	Pos = Vector(-3.58, -8, -3.5),
+	Pos = Vector(-3.79, -8, -3.5),
 	Ang = Angle(0,0,-30),
 	Midpoint = { -- Where the gun should be at the middle of it's irons
 		Pos = Vector(0, 15, -4),
@@ -253,7 +254,7 @@ SWEP.HoldTypeBlindfire = "pistol"
 SWEP.AnimShoot = ACT_HL2MP_GESTURE_RANGE_ATTACK_AR2
 SWEP.AnimReload = false
 SWEP.AnimDraw = false
-SWEP.BarrelLength = 52
+SWEP.BarrelLength = 48
 -------------------------- EFFECTS
 
 SWEP.MuzzleParticle = "muzzleflash_m79"
@@ -318,7 +319,7 @@ SWEP.Animations = {
 	},
 	["reload_empty"] = {
 		Source = "reload",
-		IKTimeLine = {  { t = 0, lhik = 1, rhik = 1, },{ t = 0.1, lhik = 1, rhik = 1, }, { t = 0.3, lhik = 0, rhik = 1, }, { t = 0.67, lhik = 0, rhik = 1, }, { t = 0.82, lhik = 1, rhik = 1, }, { t = 1, lhik = 1, rhik = 1, },},
+		IKTimeLine = {  { t = 0, lhik = 1, rhik = 1, },{ t = 0.1, lhik = 0, rhik = 1, }, { t = 0.45, lhik = 0, rhik = 1, }, { t = 0.6, lhik = 1, rhik = 1, }, { t = 1, lhik = 1, rhik = 1, },},
 		EventTable = {
 			{s = path .. "slide1.ogg",  t = 28/30},
 			{s = path .. "slide2.ogg",  t = 32/30},
@@ -350,42 +351,9 @@ SWEP.BulletBones = {
 SWEP.DefaultBodygroups = "00000000000000"
 
 SWEP.AttachmentElements = {
-	["s_1"] = 	{ Bodygroups = { {2, 1}, },},   
-	["s_2"] = 	{ Bodygroups = { {2, 2}, },},   
-
-	["a_sg"] = 	{ Bodygroups = { {1, 1}, },},   
-	["a_vog"] = { Bodygroups = { {1, 2}, },},   
-	
-	["b_alofs"] = 	{ Bodygroups = { {6, 1}, {8, 1}, },},   
-	["b_short"] = 	{ Bodygroups = { {3, 1}, },	AttPosMods = { [1] = { Pos = Vector(0, -3.55, 0), } }	},
-
-	["fg_def"] = 	{ Bodygroups = { {5, 1}, },}, 
-	["rail_def"] = 	{ Bodygroups = { {4, 1}, },},   
-
+	["fg_rail"] = 	{ Bodygroups = { {3, 1}, },}, 
+	["ubgl_rail"] = { Bodygroups = { {4, 1}, },},   
 }
-
-SWEP.Hook_ModifyBodygroups = function(wep, data)
-	local model = data.model  
-
-	if wep:HasElement("b_short") then model:SetBodygroup(3,1) end
-	if wep:HasElement("s_1") and !wep:HasElement("b_short") then model:SetBodygroup(3,2) end
-
-	if wep:HasElement("b_alofs") and wep:HasElement("a_sg") then model:SetBodygroup(8,2) end
-	if wep:HasElement("b_alofs") and wep:HasElement("a_vog") then model:SetBodygroup(8,3) end
-
-	-- ziptied
-	if wep:HasElement("rail_def") then model:SetBodygroup(7,1) end
-	if wep:HasElement("fg_def") then model:SetBodygroup(7,2) end
-	if wep:HasElement("fg_def") and wep:HasElement("rail_def") then model:SetBodygroup(7,3) end
-
-	if wep:HasElement("rail_def") and  wep:HasElement("b_short") then model:SetBodygroup(4,2) end
-	if wep:HasElement("rail_def") and  wep:HasElement("b_short") then model:SetBodygroup(7,8) end
-
-	if wep:HasElement("b_alofs") then model:SetBodygroup(7,4) end
-	if wep:HasElement("b_alofs") and wep:HasElement("rail_def") then model:SetBodygroup(7,5) end
-	if wep:HasElement("b_alofs") and wep:HasElement("fg_def") then model:SetBodygroup(7,6) end
-	if wep:HasElement("b_alofs") and wep:HasElement("fg_def") and wep:HasElement("rail_def") then model:SetBodygroup(7,7) end
-end
  
 SWEP.Attachments = {
 	{
@@ -395,30 +363,42 @@ SWEP.Attachments = {
 
 		DefaultIcon = Material("arc9/def_att_icons/optic.png"),
 		Category = {"optic_ucalpha", "eft_optic_medium", "csgo_optic"},
-		Bone = "m79_front",
+		Bone = "body",
 		Pos = Vector(0, -3.55, 2.8),
 		Ang = Angle(90, 0, -90),
 	},
 	{
 		PrintName = "Foregrip",
 		DefaultName = "None",
-		InstalledElements = {"fg_def"},
+		InstalledElements = {"fg_rail"},
 
 		DefaultIcon = Material("arc9/def_att_icons/grip.png"),
 		ExcludeElements = {"nofg"},
 		Category = {"eft_foregrip_small"},
-		Bone = "m79_front",
-		Pos = Vector(0, 1.05, 3),
+		Bone = "body",
+		Pos = Vector(0, 2, -6),
 		Ang = Angle(90, 0, -90),
-		MergeSlots = {10},
+		MergeSlots = {3},
 	},
+	{   --3 ubgl
+		PrintName = "",
+		DefaultName = "",
+		Hidden = true,
+		InstalledElements = {"ubgl_rail"},
+		ExcludeElements = {"ubgl_magwell"},
+		
+		Category = {"ubgl_ucalpha"},
+		Bone = "body",
+		Pos = Vector(0, 1.5, 7.1),
+		Ang = Angle(90, 0, -90),
+	}, 
 	{
 		PrintName = "Ammo Type",
-		DefaultName = "12 Gauge",
+		DefaultName = "Cockit",
 
 		--ExcludeElements = {""},
 		Category = {"ucalpha_ammo_rpg"},
-		Bone = "m79_front",
+		Bone = "body",
 		Pos = Vector(0, -2, -4),
 		Ang = Angle(90, 0, -90),
 	},
