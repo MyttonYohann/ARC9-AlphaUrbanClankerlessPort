@@ -1770,7 +1770,7 @@ ATT.SwayMult = 3
 ARC9.LoadAttachment(ATT, "myt_ucalpha_m79_stock_short")
 --------------------------------------------------------------------------------------------------
 ----------------
--- Stock --
+-- Munition --
 ----------------
 --------------------------------------------------------------------------------------------------
 
@@ -1794,6 +1794,36 @@ ATT.Hook_TranslateAnimation = function(wep, curanim)
 end
 
 ARC9.LoadAttachment(ATT, "myt_ucalpha_m79_ammo_vog")
+--------------------------------------------------------------------------------------------------
+
+ATT = {}
+
+ATT.PrintName = [[Incendiary Munition]]
+ATT.CompactName = [[A. Inc]]
+ATT.Icon = Material("myt_uc/att_blank.png", "mips smooth")
+ATT.Description = [[wawawawa.
+]]
+
+ATT.SortOrder = 2
+ATT.Category = "ucalpha_ammo_gl"
+ATT.ShootEnt = "arc9_ucalpha_40mm_incendiary"
+
+ARC9.LoadAttachment(ATT, "myt_ucalpha_m79_ammo_incendiary")
+--------------------------------------------------------------------------------------------------
+
+ATT = {}
+
+ATT.PrintName = [[Airburst Munition]]
+ATT.CompactName = [[A. Airburst]]
+ATT.Icon = Material("myt_uc/att_blank.png", "mips smooth")
+ATT.Description = [[wuawauwauwwa.
+]]
+
+ATT.SortOrder = 2
+ATT.Category = "ucalpha_ammo_gl"
+ATT.ShootEnt = "arc9_ucalpha_40mm_airburst"
+
+ARC9.LoadAttachment(ATT, "myt_ucalpha_m79_ammo_airburst")
 --------------------------------------------------------------------------------------------------
 
 ATT = {}

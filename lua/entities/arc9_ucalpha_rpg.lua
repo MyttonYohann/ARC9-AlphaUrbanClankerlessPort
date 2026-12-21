@@ -7,7 +7,7 @@ ENT.GrenadeDamage = 250
 ENT.GrenadeRadius = 500
 ENT.DragCoefficient = 0
 
-ENT.Model = "models/items/ar2_grenade.mdl"
+ENT.Model = "models/weapons/arc9/myt_uc/casing_rpg.mdl"
 
 function ENT:DoDetonation()
     local attacker = IsValid(self:GetOwner()) and self:GetOwner() or self

@@ -1,13 +1,13 @@
 AddCSLuaFile()
 
-ENT.Base = "arccw_uc_40mm_he"
+ENT.Base = "arc9_ucalpha_riflegrenade"
 ENT.PrintName = "40mm Airburst"
 
 ENT.GrenadeDamage = 75
 ENT.GrenadeRadius = 300
+ENT.DragCoefficient = 0.75
 ENT.ExplosionEffect = false
 ENT.Scorch = false
-ENT.DragCoefficient = 0.75
 ENT.DetonateOnImpact = false
 
 ENT.NextTraceTime = 0

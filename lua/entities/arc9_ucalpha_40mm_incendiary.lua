@@ -1,10 +1,11 @@
 AddCSLuaFile()
 
-ENT.Base = "arccw_uc_40mm_he"
+ENT.Base = "arc9_ucalpha_riflegrenade"
 ENT.PrintName = "40mm Incendiary"
 
 ENT.GrenadeDamage = 50
 ENT.GrenadeRadius = 150
+ENT.DragCoefficient = 0.25
 
 function ENT:DoDetonation()
     local attacker = IsValid(self:GetOwner()) and self:GetOwner() or self
@@ -12,7 +13,7 @@ function ENT:DoDetonation()
     self:EmitSound("ambient/fire/gascan_ignite1.wav", 100, 100, 1)
 
     for i = 1, 5 do
-        local cloud = ents.Create("arccw_uc_fire")
+        local cloud = ents.Create("arc9_ucalpha_fire")
         cloud.FireTime = 20
 
         if !IsValid(cloud) then return end
@@ -26,7 +27,3 @@ function ENT:DoDetonation()
         cloud:Spawn()
     end
 end
-
---[[att.Hook_FireBullets = function(wep, data)  this thing doesn't actually call firebullets lol
-    wep:EmitSound("DB_ADD") -- lua/arccw/shared/sh_0_uc.lua
-  end]]

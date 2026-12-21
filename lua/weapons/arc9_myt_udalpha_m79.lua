@@ -256,7 +256,7 @@ SWEP.MuzzleParticle = "muzzleflash_m79"
 SWEP.MuzzleEffectQCA = 1
 
 SWEP.CaseEffectQCA = 2
-SWEP.ShellModel = "models/items/ar2_grenade.mdl" -- placeholder
+SWEP.ShellModel = "models/weapons/arc9/myt_uc/casing_40mm.mdl"
 SWEP.ShellCorrectAng = Angle(0, 0, 0)
 SWEP.ShellScale = 1
 SWEP.ShellPhysBox = Vector(0.5, 0.5, 2)
