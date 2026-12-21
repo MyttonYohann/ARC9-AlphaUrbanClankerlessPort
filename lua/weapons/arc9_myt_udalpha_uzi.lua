@@ -132,8 +132,6 @@ SWEP.SwayMultCrouch = 0.5
 SWEP.SwayMultShooting = 1.5
 SWEP.SwayMultSights = 0.25
 
-SWEP.SwayMultSights = 0.4
-
 SWEP.AimDownSightsTime = 0.6
 SWEP.SprintToFireTime = 0.5
 

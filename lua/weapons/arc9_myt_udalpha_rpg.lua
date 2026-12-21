@@ -154,11 +154,9 @@ SWEP.Sway = 1
 
 SWEP.SwayMultMidAir = 2
 SWEP.SwayAddMove = 0.5
-SWEP.SwayMultMove = 1
+SWEP.SwayMultMove = 1.5
 SWEP.SwayMultCrouch = 0.5
 SWEP.SwayMultShooting = 1.5
-SWEP.SwayMultSights = 0.25
-
 SWEP.SwayMultSights = 0.4
 
 SWEP.AimDownSightsTime = 0.6
@@ -175,11 +173,28 @@ SWEP.SpeedMultCrouch = 1
 SWEP.Bash = true
 SWEP.PrimaryBash = false
 
-SWEP.BashDamage = 30
+SWEP.BashDamage = 20
 SWEP.BashLungeRange = 0
 SWEP.BashRange = 80
 SWEP.PreBashTime = 0.18
 SWEP.PostBashTime = 0.5
+SWEP.BashWhileSprint = true
+SWEP.ShootWhileSprint = true
+SWEP.DynamicConditions = {
+    ["Recoil"] = true,
+    ["ShootWhileSprint"] = true,
+}
+-- you cant fucking use bashwhilespring WITHOUT shootwhilesprint
+SWEP.ShootWhileSprintHook = function(self)
+	if !self:GetOwner():KeyDown(IN_USE) then
+		return false
+	end
+end
+SWEP.BashDamageHook = function(wep, dmg)
+	if wep:GetIsSprinting() and !wep:GetUBGL() then
+		return dmg * 2
+	end 
+end
 
 -------------------------- TRACERS
 
@@ -189,8 +204,8 @@ SWEP.TracerColor = Color(255, 225, 200) -- Color of tracers. Only works if trace
 -------------------------- POSITIONS
 
 SWEP.IronSights = {
-	Pos = Vector(-3.48, -8, -3.7),
-	Ang = Angle(0,1.5,-30),
+	Pos = Vector(-3.58, -8, -3.5),
+	Ang = Angle(0,0,-30),
 	Midpoint = { -- Where the gun should be at the middle of it's irons
 		Pos = Vector(0, 15, -4),
 		Ang = Angle(0, 0, -45),
@@ -200,14 +215,14 @@ SWEP.IronSights = {
 }
 
 SWEP.Crosshair = true
-SWEP.PeekPos = Vector(1.5, -1, -1.5)
-SWEP.PeekAng = Angle(0, 0, -10)
+SWEP.PeekPos = Vector(1.5, 3, 0.5)
+SWEP.PeekAng = Angle(0, 0, 10)
 
 SWEP.BipodPos = Vector(-2.58, 0, 1)
 SWEP.BipodAng = Angle(0, 0, -5)
 
-SWEP.SprintPos = Vector(-0.5, -7, -3)
-SWEP.SprintAng = Angle(3.5, -7, -20)
+SWEP.SprintPos = Vector(-1, -4, -2)
+SWEP.SprintAng = Angle(2, -12, -20)
 
 SWEP.ViewModelFOVBase = 70
 SWEP.ActivePos = Vector(0, -1, 0)
@@ -216,7 +231,7 @@ SWEP.ActiveAng = Angle(0, 0, 0)
 SWEP.CrouchPos = Vector(-0.2, -0.5, -1.5)
 SWEP.CrouchAng = Angle(0, 0, -7)
 
-SWEP.CustomizeAng = Angle(90, 0, 0)
+SWEP.CustomizeAng = Angle(90, 10, 0)
 SWEP.CustomizePos = Vector(16, 40, 5)
 SWEP.CustomizeSnapshotFOV = 110
 SWEP.CustomizeNoRotate = false
@@ -313,14 +328,14 @@ SWEP.Animations = {
 			{s = common .. "shoulder.ogg",  t = 86/30},
 		},
 		FireASAP = true,
-		RefillProgress = 18/30,
-		MinProgress = 27/30,
+		RefillProgress = 14/30,
+		MinProgress = 22/30,
 		MagSwapTime = 20/30,
 	}, 
-	--[[["bash"] = {
+	["bash"] = {
 		Source = {"melee"},
 		IKTimeLine = {{ t = 0, lhik = 1, rhik = 1, }, { t = 0.2, lhik = 1, rhik = 0, }, { t = 0.4, lhik = 1, rhik = 0, },{ t = 0.7, lhik = 1, rhik = 1, },},
-	},]]
+	},
 }
 
 SWEP.Hook_BlockHasAnimation = function (wep, anim) -- use normal bash fuction if in UBGL
