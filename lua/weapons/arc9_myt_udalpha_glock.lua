@@ -171,9 +171,9 @@ SWEP.BashDamageHook = function(wep, dmg)
 end
 
 SWEP.Overheat = true
-SWEP.HeatPerShot = 1/33
+SWEP.HeatPerShot = 1/42
 SWEP.HeatDelayTime = 0.2
-SWEP.HeatDissipation = 0.25
+SWEP.HeatDissipation = 0.2
 SWEP.HeatFix = false
 SWEP.HeatLockout = false
 SWEP.HeatCap = 0.6
@@ -271,6 +271,9 @@ SWEP.SprintAng = Angle(20, -15, -15)
 
 SWEP.NearWallPos = Vector(3, -4, -12)
 SWEP.NearWallAng = Angle(-4, 35, -10)
+
+SWEP.RestPos = Vector(3, -4, -12)
+SWEP.RestAng = Angle(-4, 35, -10)
 
 SWEP.ViewModelFOVBase = 70
 SWEP.ActivePos = Vector(0, -2, 0)

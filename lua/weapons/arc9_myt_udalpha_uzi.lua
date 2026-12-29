@@ -172,9 +172,9 @@ SWEP.BashDamageHook = function(wep, dmg)
 end
 
 SWEP.Overheat = true
-SWEP.HeatPerShot = 1/38
+SWEP.HeatPerShot = 1/58
 SWEP.HeatDelayTime = 0.5
-SWEP.HeatDissipation = 0.4
+SWEP.HeatDissipation = 0.5
 SWEP.HeatFix = false
 SWEP.HeatLockout = false
 SWEP.HeatCap = 0.6

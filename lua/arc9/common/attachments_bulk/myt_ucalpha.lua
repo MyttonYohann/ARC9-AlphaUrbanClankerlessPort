@@ -1788,6 +1788,8 @@ ATT.Category = "ucalpha_ammo_gl"
 ATT.ActivateElements = {"a_vog"}
 ATT.ShootEnt = "arc9_ucalpha_vog"
 ATT.ShellModel = nil
+ATT.ShellScale = 0 --i dont think you can just set shell model to nil
+ATT.ShellSmoke = false
 
 ATT.Hook_TranslateAnimation = function(wep, curanim)
 	if	curanim == "reload_empty" 	then	return "reload_caseless"	end
@@ -1847,6 +1849,9 @@ ATT.SpreadMultSights = 70/30
 
 ATT.ShootSound = "arc9_ucalpha/m79/gl_fire_buck.ogg"
 ATT.DistantShootSound = "arc9_ucalpha/m79/gl_fire_buck_dist.ogg"
+
+ATT.ShellModel = "models/weapons/shotgun_shell.mdl"
+ATT.ShellScale = 1.5
 
 ARC9.LoadAttachment(ATT, "myt_ucalpha_m79_ammo_sg")
 --------------------------------------------------------------------------------------------------

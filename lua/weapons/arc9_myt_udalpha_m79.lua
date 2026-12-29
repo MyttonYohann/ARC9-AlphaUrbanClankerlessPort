@@ -316,7 +316,7 @@ SWEP.Animations = {
 		},
 		EjectAt = 16 / 40,
 		FireASAP = true,
-		MinProgress = 20/30,
+		MinProgress = 19/30,
 	},  
 	["cycle_sights"] = {
 		Source = {"pump_iron"},
@@ -329,7 +329,7 @@ SWEP.Animations = {
 		},
 		EjectAt = 16 / 40,
 		FireASAP = true,
-		MinProgress = 20/30,
+		MinProgress = 19/30,
 	},  
 	["reload_empty"] = {
 		Source = "reload",
@@ -443,7 +443,7 @@ SWEP.Animations = {
 			{s = common .. "shoulder.ogg",  t = 0.4},
 		},
 		FireASAP = true,
-		MinProgress = 20/30, 
+		MinProgress = 18/30, 
 	},  
 	["reload_end_empty"] = {
 		Source = "reload_3_emp",
@@ -455,7 +455,7 @@ SWEP.Animations = {
 			{s = common .. "shoulder.ogg",  t = 0.6},
 		},
 		FireASAP = true,
-		MinProgress = 24/40, 
+		MinProgress = 16/40, 
 		RefillProgress = 24/40,
 	},  
 }
@@ -511,7 +511,7 @@ SWEP.Hook_TranslateAnimation = function(wep, curanim)
 	end
 
 	-- extended anim transition for empty reload
-	if	wep:Clip1() == 1 and !wep:HasElement("is_pumpaction") then -- only for semi, pump uses a different logic
+	if	wep:Clip1() == 1 then
 		if curanim == "reload_finish"		then return "reload_end_empty"	end	-- empty to end, skipping insert
 		if curanim == "reload_insert" 		then return "reload_emptoloop"	end	-- empty to insert loop
 	end
